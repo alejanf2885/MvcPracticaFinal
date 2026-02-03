@@ -1,0 +1,44 @@
+﻿@model List<Alumno>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive mt-4">
+        <table class="table table-hover table-bordered align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Imagen</th>
+                    <th>Nombre y Apellidos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var alumno in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@alumno.Imagen"
+                                 alt="Imagen de @alumno.Nombre"
+                                 class="rounded-circle"
+                                 style="width: 50px; height: 50px; object-fit: cover;" />
+                        </td>
+                        <td>@alumno.Nombre @alumno.Apellidos</td>
+                        <td>
+                            <a asp-controller="Deportes"
+                               asp-action="Details"
+                               asp-route-id="@alumno.IdUsuario"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Detalles
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-4">
+        No hay alumnos para mostrar.
+    </div>
+}

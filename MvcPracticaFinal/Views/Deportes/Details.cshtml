@@ -1,0 +1,44 @@
+﻿@model Alumno
+
+<div class="card mt-4">
+    <div class="card-body text-center">
+        <img src="@Model.Imagen" alt="Foto de @Model.Nombre" class="rounded-circle mb-3" style="width:100px; height:100px; object-fit:cover;">
+        <h3>@Model.Nombre @Model.Apellidos</h3>
+        <p>@Model.Email</p>
+    </div>
+</div>
+
+<h4 class="mt-4">Actividades del Alumno</h4>
+
+@if (Model.actividades != null && Model.actividades.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Actividad</th>
+                    <th>Jugadores Mínimos</th>
+                    <th>Fecha de Inscripcion</th>
+                    <th>Capitán</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var act in Model.actividades)
+                {
+                    <tr>
+                        <td>@act.Nombre</td>
+                        <td>@act.JugadoresMin</td>
+                        <td>@act.Inscripcion.FechaInscripcion.ToString("dd/MM/yyyy")</td>
+                        <td>@(act.Inscripcion.Capitan ? "Sí" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center mt-3">
+        Este alumno no tiene actividades.
+    </div>
+}

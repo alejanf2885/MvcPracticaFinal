@@ -1,0 +1,41 @@
+﻿@model List<Plantilla>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive mt-4">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Apellido</th>
+                    <th>Función</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Plantilla plantilla in Model)
+                {
+                    <tr>
+                        <td>@plantilla.Apellido</td>
+                        <td>@plantilla.Funcion</td>
+                        <td>
+                            <a asp-controller="Plantilla"
+                               asp-action="Details"
+                               asp-route-id="@plantilla.EmpleadoCod"
+                               class="btn btn-info btn-sm me-1">Detalles</a>
+                            <a asp-controller="Plantilla"
+                               asp-action="Delete"
+                               asp-route-id="@plantilla.EmpleadoCod"
+                               class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-4">
+        No hay datos para mostrar.
+    </div>
+}
