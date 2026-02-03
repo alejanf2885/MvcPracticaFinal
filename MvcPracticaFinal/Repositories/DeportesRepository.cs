@@ -35,7 +35,6 @@ namespace MvcPracticaFinal.Repositories
         {
             string connectionString = @"Data Source=LOCALHOST\DEVELOPER;Initial Catalog=Deportes;Persist Security Info=True;User ID=SA;Password=123456;Trust Server Certificate=True";
 
-            // Aquí escribimos una sola consulta con múltiples SELECTs
             string sql = @"
                 SELECT * FROM actividades;
                 SELECT * FROM evento_actividades;
@@ -146,10 +145,8 @@ namespace MvcPracticaFinal.Repositories
 
         public Alumno GetAlumnoV2(int id)
         {
-            // DataTable de la vista
             DataTable vista = this.dataSet.Tables["vw_AlumnoActividades"];
 
-            // Filtramos filas del alumno por ID
             var consulta = from row in vista.AsEnumerable()
                            where row.Field<int>("IDUSUARIO") == id
                            select row;
@@ -158,7 +155,7 @@ namespace MvcPracticaFinal.Repositories
 
             foreach (var row in consulta)
             {
-                // Creamos el Alumno solo la primera vez
+                // Creamos el Alumno
                 if (alumno == null)
                 {
                     alumno = new Alumno
@@ -189,7 +186,6 @@ namespace MvcPracticaFinal.Repositories
                         }
                     };
 
-                    // Agregamos la actividad a la lista del alumno
                     alumno.actividades.Add(actividad);
                 }
             }
